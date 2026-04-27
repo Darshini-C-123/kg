@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logs — Knowledge Graph Swarm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body data-page="logs">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">KG Swarm</div>
+        <nav class="nav-links">
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('graph_page') }}">Graph</a>
+          <a class="active" href="{{ url_for('logs_page') }}">Logs</a>
+          <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        <div class="sidebar-footer">{{ username }}</div>
+      </aside>
+      <main class="main-area">
+        <h2 style="margin: 0; font-weight: 600">Agent &amp; state logs</h2>
+        <p style="color: var(--muted); margin: 0.25rem 0 0.75rem">
+          Last pipeline run (terminal view). Process text from the dashboard to refresh.
+        </p>
+        <div id="logs-terminal" class="logs-terminal"></div>
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

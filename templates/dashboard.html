@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Knowledge Graph Swarm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script
+      type="text/javascript"
+      src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"
+    ></script>
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">KG Swarm</div>
+        <nav class="nav-links">
+          <a class="active" href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('graph_page') }}">Graph</a>
+          <a href="{{ url_for('logs_page') }}">Logs</a>
+          <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        <div class="sidebar-footer">Signed in as <strong>{{ username }}</strong></div>
+      </aside>
+      <main class="main-area">
+        <div class="toggle-row">
+          <label class="toggle">
+            <input type="checkbox" id="toggle-agents" checked />
+            <span>With agents (full pipeline)</span>
+          </label>
+          <span style="color: var(--muted); font-size: 0.9rem">
+            Toggle to enable full processing pipeline.
+          </span>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="label">Nodes</div>
+            <div class="value" id="m-Nodes">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">Edges</div>
+            <div class="value" id="m-Edges">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">Accuracy</div>
+            <div class="value" id="m-Accuracy">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">Duplicates</div>
+            <div class="value" id="m-Duplicates">—</div>
+          </div>
+        </div>
+
+        <div class="comparison-card">
+          <div class="comparison-header">
+            <span>Processing Results</span>
+            <span class="comparison-sub">Extraction and analysis results</span>
+          </div>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Nodes</th>
+                <th>Edges</th>
+                <th>Duplicates</th>
+                <th>Accuracy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Standard</td>
+                <td id="cmp-standard-nodes">—</td>
+                <td id="cmp-standard-edges">—</td>
+                <td id="cmp-standard-dupes">—</td>
+                <td id="cmp-standard-acc">—</td>
+              </tr>
+              <tr>
+                <td>Enhanced</td>
+                <td id="cmp-enhanced-nodes">—</td>
+                <td id="cmp-enhanced-edges">—</td>
+                <td id="cmp-enhanced-dupes">—</td>
+                <td id="cmp-enhanced-acc">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 280px; gap: 1rem; align-items: start">
+          <div class="chat-panel">
+            <div class="chat-header">Input — chat-style</div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-row">
+              <label class="upload-btn">
+                Upload .txt / .docx
+                <input type="file" id="file-input" accept=".txt,.docx" hidden />
+              </label>
+              <textarea id="chat-input" placeholder="Paste text or multiple sentences…" rows="2"></textarea>
+              <button type="button" class="btn btn-primary" id="btn-send" style="width: auto">Send</button>
+            </div>
+          </div>
+          <div class="state-machine">
+            <h3>Pipeline state</h3>
+            <div class="state-steps">
+              <span class="state-pill" data-state="INIT">INIT</span>
+              <span class="state-pill" data-state="EXTRACTING">EXTRACTING</span>
+              <span class="state-pill" data-state="VALIDATING">VALIDATING</span>
+              <span class="state-pill" data-state="DEDUPLICATING">DEDUPLICATING</span>
+              <span class="state-pill" data-state="CURATING">CURATING</span>
+              <span class="state-pill" data-state="EVALUATING">EVALUATING</span>
+              <span class="state-pill" data-state="COMPLETED">COMPLETED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-panel" style="min-height: 320px">
+          <div class="chat-header">Live preview (vis.js)</div>
+          <div id="graph-network" style="height: 300px; background: #020617"></div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-header">Ask a question</div>
+          <div class="qa-row">
+            <input
+              id="qa-input"
+              class="qa-input"
+              type="text"
+              placeholder='e.g. "Who founded SpaceX?"'
+            />
+            <button type="button" class="btn btn-ghost" id="qa-ask-btn" style="padding: 0.45rem 1rem">
+              Ask
+            </button>
+          </div>
+          <div id="qa-answer" class="qa-answer muted">Answer will appear here.</div>
+        </div>
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
